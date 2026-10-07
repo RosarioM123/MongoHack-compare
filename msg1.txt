@@ -1,0 +1,22 @@
+Person 3: IndustReal label adapter, four-outcome scorer, policy promotion
+
+Add cookmemory/industreal_labels.py: parses the official headerless
+PSR_labels_raw.csv and maps -1/0/1 to incorrect/not_completed/correct.
+Evaluation joins predictions to labels on exact (recording, component,
+frame) keys only. Checkpoints with no matching label are excluded and
+reported, never guessed.
+
+Add cookmemory/evaluate.py: four-outcome scorer returning correct,
+incorrect, not_completed, or insufficient_evidence. Abstentions are
+reported as insufficient_evidence and never counted as correct.
+
+Add cookmemory/policies.py: proposes at most one deterministic rule
+from real development-set false-corrects. Promotion requires fewer
+false-corrects, no accuracy loss, and a respected call budget. Ties,
+regressions, all-abstain candidates, and final-data policy selection
+are rejected.
+
+Add tests/test_evaluation.py: 37 tests covering label parsing, exact
+joins, outcome scoring, promotion gating, and edge cases (blank rows,
+empty files, duplicate keys, invalid verdicts, policy validation).
+Full suite: 44 passing.

@@ -1,0 +1,11 @@
+README: Robologue branding and accurate built-state docs
+
+Rename the project display title to Robologue with the tagline
+"a dialogue for robots". The Python package stays cookmemory so
+existing imports and the CLI keep working.
+
+Document the true built state: runnable memory plumbing, synthetic
+observation replay, optional Atlas persistence, and the Person 3
+evaluation path. The task split no longer claims unbuilt perception
+files, and coordination now says work directly on main. Replace
+em/en dashes with plain hyphens throughout.
