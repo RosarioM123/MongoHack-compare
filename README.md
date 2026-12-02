@@ -109,3 +109,4 @@ not faked) because the sim localizes perfectly by design. Lesson confidence
 is qualitative. No LLM is in the loop; the mechanism is deterministic rules
 over traces, which is what makes it auditable.
 Local mode needs no MongoDB connection; Atlas is only used when MONGODB_URI is set.
+This test PR is documentation-only.
