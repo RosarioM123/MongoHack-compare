@@ -21,6 +21,7 @@ then: stable. No patterns, no changes. The harness only mutates on evidence.
 Frozen v2 then solves `maze-deliver`, a maze it never trained on, 3/3,
 using the skills it learned: collision replans and persistent spatial memory.
 
+
 ## Run it
 
 Python 3.10+. No dependencies for local mode (SQLite). For Atlas:
@@ -107,3 +108,4 @@ classifier's three perception-adjacent categories are reserved (documented,
 not faked) because the sim localizes perfectly by design. Lesson confidence
 is qualitative. No LLM is in the loop; the mechanism is deterministic rules
 over traces, which is what makes it auditable.
+Local mode needs no MongoDB connection; Atlas is only used when MONGODB_URI is set.
